@@ -8,6 +8,8 @@
 
 ## Setup facts
 
+- **Do not use Grok Build 2.x ("unified" builds) for this skill — X search does not work there.** The unified builds (2.0.1 pre-release, 2.0.5 release, served from x.ai's "unified" channel and pulled in by recent Cursor CLI versions) are a Cursor-platform merger: sign-in goes through cursor.com, the 1.x grok.com sign-in is not carried over, and the tools live under the `cursor` namespace. Verified first-hand on 2026-12-01: 2.0.5 signs in with the same account as 1.x, but its XSearch fails with "X search is not available for this account." In 1.x, x_search runs on the Grok account's own entitlement; in the unified builds the entitlement is judged on the Cursor side, where it is absent. Stay on the standalone 1.x CLI (1.0.97 verified working) and do not let an update migrate the install to the unified channel.
+
 - The Grok Build CLI installs to `~/.grok/bin/grok`, so prefix commands with `export PATH="$HOME/.grok/bin:$PATH"` when you run them through the shell.
 
 - Install the CLI with the official installer from x.ai when it is missing, after reading the script once to confirm it only writes under the user's home directory.
