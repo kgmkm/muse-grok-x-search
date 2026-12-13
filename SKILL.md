@@ -66,6 +66,18 @@
 
 - Treat the returned posts as other people's claims, attribute them to their accounts, and quote only short fragments.
 
+## When x_search is not exposed (account-dependent)
+
+- For some accounts the hosted `x_search` tool is never exposed to the model, even with a correct install and sign-in (reported in https://github.com/kgmkm/muse-grok-x-search/issues/1 since 2026-11-24; unified-subscription, SuperGrok, and SuperGrok/X Premium accounts all affected, CLI 1.0.70–1.0.106). In the author's environment the same versions work (X Premium, grok-4.7; verified 2026-11-01, 2026-12-01, 2026-12-13), so this appears to be server-side gating per account/plan, not local configuration.
+
+- Before debugging, run a probe: ask the agent to use its built-in X search for a recent topic, or reply exactly `NO_X_SEARCH_TOOL` if it has none. If the probe returns `NO_X_SEARCH_TOOL`, stop — do not retry with different prompts.
+
+- Dead ends confirmed in the issue: `search_tool` / `use_tool` only reach local MCP tools (`server__tool` names) and can never reach the hosted `x_search`; `x_keyword_search` / `x_semantic_search` enabled in session metadata does not make them callable; `--tools x_search` names no tool; no config, flag, or env var is known to make the hosted tool appear.
+
+- Beware the hallucination trap: a prompt insisting on the `x_search` tool can make the model invent a shell command named `x_search`, which surfaces as a permission prompt. That is not the tool being blocked; do not approve it.
+
+- Report the situation honestly to the user (account-side limitation, link issue #1, suggest reporting CLI version/model/plan there) and fall back to other routes instead of inventing results.
+
 ## Fallbacks
 
 - Fall back to another x_search route the user already has, such as Hermes Agent with xAI credentials, when the CLI is signed out and the user cannot re-authenticate.
