@@ -68,7 +68,7 @@
 
 ## When x_search is not exposed (account-dependent)
 
-- For some accounts the hosted `x_search` tool is never exposed to the model, even with a correct install and sign-in (reported in https://github.com/kgmkm/muse-grok-x-search/issues/1 since 2026-11-24; unified-subscription, SuperGrok, and SuperGrok/X Premium accounts all affected, CLI 1.0.70–1.0.106). In the author's environment the same versions work (X Premium, grok-4.7; verified 2026-11-01, 2026-12-01, 2026-12-13), so this appears to be server-side gating per account/plan, not local configuration.
+- For some accounts the hosted `x_search` tool is never exposed to the model, even with a correct install and sign-in (reported in https://github.com/kgmkm/muse-grok-x-search/issues/1 since 2026-11-24; unified-subscription, SuperGrok, and SuperGrok/X Premium accounts all affected, CLI 1.0.70–1.0.106; a free-tier account with no subscription was also reported affected on CLI 1.0.112, 2026-12-14, so the free tier likely does not include the hosted tool). In the author's environment the same versions work (X Premium, grok-4.7; verified 2026-11-01, 2026-12-01, 2026-12-13), so this appears to be server-side gating per account/plan, not local configuration.
 
 - Before debugging, run a probe: ask the agent to use its built-in X search for a recent topic, or reply exactly `NO_X_SEARCH_TOOL` if it has none. If the probe returns `NO_X_SEARCH_TOOL`, stop — do not retry with different prompts.
 
